@@ -1,0 +1,194 @@
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+import type { Variants } from "framer-motion";
+
+const cardHoverVariants: Variants = {
+  hover: {
+    y: -4,
+  },
+};
+
+const stepBadgeVariants: Variants = {
+  hover: { backgroundColor: "#00bc7d", color: "#fff" },
+};
+
+const borderVariants: Variants = {
+  hover: {
+    pathLength: 1,
+    opacity: 1,
+    transition: { duration: 0.6, ease: "easeInOut" as const },
+  },
+};
+
+const steps = [
+  {
+    step: "01",
+    title: "Explain your idea",
+    desc: "Describe your idea in words or upload a reference image.",
+    delay: 0.4,
+  },
+  {
+    step: "02",
+    title: "Edit your visuals",
+    desc: "Adjust colors, materials, and lighting until everything feels right.",
+    delay: 0.5,
+  },
+  {
+    step: "03",
+    title: "Export your image",
+    desc: "Download your image in high resolution, ready for web or print.",
+    delay: 0.6,
+  },
+];
+
+export default function HowItWorks04Kelo({ className }: { className?: string }) {
+  return (
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+        crossOrigin="anonymous"
+      />
+
+      <section
+        className={"w-full bg-white py-[140px] px-5 md:px-20 overflow-hidden " + (className || "")}
+        style={{ fontFamily: "'Inter', sans-serif" }}
+      >
+        <div className="max-w-[1200px] mx-auto">
+
+          {/* Row 1 — Three Fanned 3D Object Cards */}
+          <div className="relative flex justify-center items-center h-[240px] mb-12">
+
+            {/* Left Card (Video - Hero 1) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20, x: -110, rotate: -15 }}
+              whileInView={{ opacity: 1, y: 25, x: -110, rotate: -15 }}
+              whileHover={{ rotate: 90, scale: 1.05 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1, duration: 0.8, ease: "easeOut" as const }}
+              className="absolute w-[180px] h-[180px] bg-gradient-to-br from-[#fdfdfd] to-[#f2f2f2] rounded-[32px] shadow-[0_10px_30px_rgba(0,0,0,0.06)] border border-white flex items-center justify-center z-[2] overflow-hidden cursor-pointer"
+            >
+              <video
+                src="https://pub-2df60d97ace544a68c00aa294c98f8e5.r2.dev/Kelo/Hero%201%20Video.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+
+            {/* Right Card (Video - Hero 2) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20, x: 110, rotate: 12 }}
+              whileInView={{ opacity: 1, y: 15, x: 110, rotate: 12 }}
+              whileHover={{ rotate: 90, scale: 1.05 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" as const }}
+              className="absolute w-[180px] h-[180px] bg-gradient-to-br from-[#fdfdfd] to-[#f2f2f2] rounded-[32px] shadow-[0_10px_30px_rgba(0,0,0,0.06)] border border-white flex items-center justify-center z-[1] overflow-hidden cursor-pointer"
+            >
+              <video
+                src="https://pub-2df60d97ace544a68c00aa294c98f8e5.r2.dev/Kelo/Hero%202%20Video.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+
+            {/* Center Card (Video - Animate) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20, x: 0, rotate: 0 }}
+              whileInView={{ opacity: 1, y: -10, x: 0, rotate: 0 }}
+              whileHover={{ rotate: 90, scale: 1.05 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2, duration: 0.8, ease: "easeOut" as const }}
+              className="absolute w-[180px] h-[180px] bg-gradient-to-br from-[#fdfdfd] to-[#f2f2f2] rounded-[32px] shadow-[0_15px_40px_rgba(0,0,0,0.08)] border border-white flex items-center justify-center z-[3] overflow-hidden cursor-pointer"
+            >
+              <video
+                src="https://pub-2df60d97ace544a68c00aa294c98f8e5.r2.dev/Kelo/video/animate.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          </div>
+
+          {/* Row 2 — Centered Heading + Subtitle */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" as const }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-[48px] font-semibold text-[#0d0d0d] leading-[1.1] mb-3">
+              How it works
+            </h2>
+            <p className="text-[15px] text-[#888] leading-[1.6] max-w-[380px] mx-auto">
+              Moodframe transforms your concepts into tangible design direction.
+            </p>
+          </motion.div>
+
+          {/* Row 3 — Three Step Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {steps.map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover="hover"
+                viewport={{ once: true }}
+                transition={{ delay: item.delay, duration: 0.6, ease: "easeOut" as const }}
+                className="relative bg-[#f7f7f7] rounded-[32px] p-10 flex flex-col items-start min-h-[280px] transition-colors hover:bg-[#f2f2f2] cursor-pointer group"
+              >
+                {/* Animated Border Stroke */}
+                <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible z-20">
+                  <motion.rect
+                    x="0"
+                    y="0"
+                    width="100%"
+                    height="100%"
+                    rx="32"
+                    fill="none"
+                    stroke="#00bc7d"
+                    strokeWidth="2"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    variants={borderVariants}
+                  />
+                </svg>
+
+                <motion.div
+                  variants={cardHoverVariants}
+                  transition={{ duration: 0.2 }}
+                  className="relative z-10 flex flex-col items-start"
+                >
+                  <motion.div
+                    variants={stepBadgeVariants}
+                    className="w-10 h-10 rounded-full bg-[#ebebeb] flex items-center justify-center text-[13px] font-semibold text-[#555] mb-8 transition-colors duration-300"
+                  >
+                    {item.step}
+                  </motion.div>
+                  <h3 className="text-[28px] font-bold text-[#0d0d0d] leading-tight mb-4 tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="text-[16px] text-[#666] leading-relaxed max-w-[280px]">
+                    {item.desc}
+                  </p>
+                </motion.div>
+              </motion.div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+    </>
+  );
+}

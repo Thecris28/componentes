@@ -1,4 +1,17 @@
 import Image from "next/image";
+import FAQ03Moxo from "@/components/ui/faq-03-moxo";
+import StatsMetrics01Kelo from "@/components/ui/stats-metrics-01-kelo";
+import Integration01Velara from "@/components/ui/integration";
+import Integration02Kelo from "@/components/ui/integration-kelo";
+import WhyChooseUs01Luma from "@/components/ui/luma";
+import WhyChooseUs01Fable from "@/components/ui/why";
+import HowItWorks04Kelo from "@/components/ui/how";
+import HowItWorks04Velara from "@/components/ui/how-02";
+import Features05Kelo from "@/components/ui/feature";
+import Features02Kelo from "@/components/ui/feature-02";
+import Pricing03Kelo from "@/components/ui/pricing";
+import Pricing02Kelo from "@/components/ui/pricing-02";
+import FAQ03Kelo from "@/components/ui/faq";
 
 export default function Home() {
   return (
@@ -59,7 +72,21 @@ export default function Home() {
             Documentation
           </a>
         </div>
+        
       </main>
+      <FAQ03Moxo />
+      <StatsMetrics01Kelo />
+      <Integration01Velara />
+      <Integration02Kelo/>
+      <WhyChooseUs01Luma/>
+      <WhyChooseUs01Fable/>
+      <HowItWorks04Kelo />
+      <HowItWorks04Velara />
+      <Features05Kelo />
+      <Features02Kelo />
+      <Pricing03Kelo />
+      <Pricing02Kelo />
+      <FAQ03Kelo />
     </div>
   );
 }
